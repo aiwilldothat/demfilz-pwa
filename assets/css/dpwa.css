@@ -1,0 +1,237 @@
+/* Demfilz PWA: install banner, offline pill, update toast, install button. */
+:root {
+	--dpwa-accent: #4f46e5;
+	--dpwa-accent-text: #ffffff;
+	--dpwa-surface: #ffffff;
+	--dpwa-text: #0f172a;
+	--dpwa-muted: #475569;
+	--dpwa-shadow: 0 12px 40px rgba(15, 23, 42, 0.22);
+	--dpwa-font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.dpwa-banner,
+.dpwa-toast,
+.dpwa-pill {
+	box-sizing: border-box;
+	font: 14px/1.4 var(--dpwa-font);
+	z-index: 99999;
+}
+
+.dpwa-banner *,
+.dpwa-toast * {
+	box-sizing: border-box;
+}
+
+.dpwa-banner[hidden],
+.dpwa-toast[hidden],
+.dpwa-pill[hidden],
+.dpwa-install-button[hidden],
+.dpwa-install[hidden],
+[data-dpwa-install][hidden] {
+	display: none !important;
+}
+
+.dpwa-banner {
+	position: fixed;
+	left: 16px;
+	right: 16px;
+	bottom: 16px;
+	max-width: 540px;
+	margin: 0 auto;
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	padding: 14px 16px;
+	border-radius: 16px;
+	background: var(--dpwa-surface);
+	color: var(--dpwa-text);
+	box-shadow: var(--dpwa-shadow);
+	animation: dpwa-rise 0.35s ease-out;
+}
+
+.dpwa-banner__icon:empty {
+	display: none;
+}
+
+.dpwa-banner__icon img {
+	display: block;
+	width: 48px;
+	height: 48px;
+	border-radius: 12px;
+	object-fit: cover;
+}
+
+.dpwa-banner__body {
+	flex: 1;
+	min-width: 0;
+}
+
+.dpwa-banner__title {
+	display: block;
+	font-size: 15px;
+	font-weight: 600;
+	margin: 0 0 2px;
+	overflow-wrap: break-word;
+}
+
+.dpwa-banner__text {
+	margin: 0;
+	color: var(--dpwa-muted);
+	overflow-wrap: break-word;
+}
+
+.dpwa-banner__actions {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	flex-shrink: 0;
+}
+
+.dpwa-btn {
+	font: inherit;
+	font-weight: 600;
+	line-height: 1.2;
+	border-radius: 999px;
+	padding: 9px 16px;
+	border: 1px solid transparent;
+	cursor: pointer;
+	white-space: nowrap;
+	margin: 0;
+	text-decoration: none;
+	transition: filter 0.15s ease, background-color 0.15s ease;
+}
+
+.dpwa-btn--primary {
+	background: var(--dpwa-accent);
+	color: var(--dpwa-accent-text);
+}
+
+.dpwa-btn--primary:hover {
+	filter: brightness(1.08);
+}
+
+.dpwa-btn--ghost {
+	background: transparent;
+	color: var(--dpwa-muted);
+}
+
+.dpwa-btn--ghost:hover {
+	background: rgba(15, 23, 42, 0.06);
+}
+
+.dpwa-btn:focus-visible {
+	outline: 2px solid var(--dpwa-accent);
+	outline-offset: 2px;
+}
+
+.dpwa-pill {
+	position: fixed;
+	top: 12px;
+	left: 50%;
+	transform: translateX(-50%);
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 7px 14px;
+	border-radius: 999px;
+	background: #0f172a;
+	color: #ffffff;
+	font-weight: 600;
+	font-size: 13px;
+	box-shadow: 0 6px 20px rgba(15, 23, 42, 0.3);
+	max-width: calc(100% - 32px);
+}
+
+.dpwa-pill::before {
+	content: "";
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: #f59e0b;
+	flex-shrink: 0;
+}
+
+.dpwa-toast {
+	position: fixed;
+	left: 16px;
+	bottom: 16px;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	flex-wrap: wrap;
+	max-width: calc(100% - 32px);
+	padding: 12px 14px;
+	border-radius: 14px;
+	background: var(--dpwa-surface);
+	color: var(--dpwa-text);
+	box-shadow: var(--dpwa-shadow);
+	animation: dpwa-rise 0.35s ease-out;
+}
+
+.dpwa-toast__text {
+	flex: 1;
+	min-width: 140px;
+}
+
+.dpwa-install-button {
+	font: 600 15px/1.2 var(--dpwa-font);
+	background: var(--dpwa-accent);
+	color: var(--dpwa-accent-text);
+	border: 0;
+	border-radius: 999px;
+	padding: 12px 22px;
+	cursor: pointer;
+}
+
+.dpwa-install-button:focus-visible {
+	outline: 2px solid var(--dpwa-accent);
+	outline-offset: 2px;
+}
+
+@keyframes dpwa-rise {
+	from {
+		transform: translateY(20px);
+		opacity: 0;
+	}
+
+	to {
+		transform: none;
+		opacity: 1;
+	}
+}
+
+@media (max-width: 520px) {
+	.dpwa-banner {
+		flex-wrap: wrap;
+	}
+
+	.dpwa-banner__actions {
+		flex-direction: row;
+		justify-content: flex-end;
+		width: 100%;
+	}
+}
+
+@media (prefers-color-scheme: dark) {
+	.dpwa-banner,
+	.dpwa-toast {
+		--dpwa-surface: #1e293b;
+		--dpwa-text: #f1f5f9;
+		--dpwa-muted: #cbd5e1;
+	}
+
+	.dpwa-btn--ghost:hover {
+		background: rgba(255, 255, 255, 0.08);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.dpwa-banner,
+	.dpwa-toast {
+		animation: none;
+	}
+
+	.dpwa-btn {
+		transition: none;
+	}
+}

@@ -1,0 +1,188 @@
+/* Demfilz PWA admin screen. */
+.dpwa-wrap .dpwa-intro {
+	max-width: 760px;
+	font-size: 14px;
+}
+
+.dpwa-card {
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+	border-radius: 4px;
+	padding: 16px 20px;
+	margin: 16px 0 24px;
+	max-width: 900px;
+}
+
+.dpwa-card--muted {
+	background: #f6f7f7;
+}
+
+.dpwa-card h2 {
+	margin: 0 0 8px;
+	font-size: 15px;
+}
+
+.dpwa-card__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: 8px;
+}
+
+.dpwa-checks {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.dpwa-check {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 6px 10px;
+	padding: 8px 0;
+	border-top: 1px solid #f0f0f1;
+	margin: 0;
+}
+
+.dpwa-check:first-child {
+	border-top: 0;
+}
+
+.dpwa-check__badge {
+	display: inline-block;
+	min-width: 44px;
+	text-align: center;
+	font-size: 11px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.03em;
+	padding: 2px 8px;
+	border-radius: 999px;
+	background: #dcdcde;
+	color: #1d2327;
+}
+
+.dpwa-check--ok .dpwa-check__badge {
+	background: #d1fae5;
+	color: #065f46;
+}
+
+.dpwa-check--fail .dpwa-check__badge {
+	background: #fee2e2;
+	color: #991b1b;
+}
+
+.dpwa-check--warn .dpwa-check__badge {
+	background: #fef3c7;
+	color: #92400e;
+}
+
+.dpwa-check--pending {
+	color: #646970;
+}
+
+.dpwa-check__detail {
+	flex-basis: 100%;
+	color: #50575e;
+	padding-left: 54px;
+}
+
+.dpwa-endpoints {
+	margin: 12px 0 0;
+	color: #646970;
+}
+
+.dpwa-media-slot {
+	display: flex;
+	gap: 16px;
+	align-items: flex-start;
+}
+
+.dpwa-media-slot--icon .dpwa-media-preview {
+	width: 96px;
+	height: 96px;
+	border-radius: 20px;
+	background: #f0f0f1;
+	object-fit: cover;
+	flex-shrink: 0;
+}
+
+.dpwa-media-slots {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px;
+	margin-top: 8px;
+}
+
+.dpwa-media-slot--shot {
+	display: block;
+	width: 150px;
+}
+
+.dpwa-media-slot--shot .dpwa-media-preview {
+	display: block;
+	width: 150px;
+	height: 110px;
+	border-radius: 6px;
+	background: #f0f0f1;
+	object-fit: cover;
+	margin-bottom: 6px;
+}
+
+.dpwa-media-slot--shot .dpwa-media-empty {
+	display: block;
+	width: 150px;
+	height: 110px;
+	border-radius: 6px;
+	border: 1px dashed #c3c4c7;
+	margin-bottom: 6px;
+	box-sizing: border-box;
+}
+
+.dpwa-media-warning {
+	color: #92400e;
+}
+
+.dpwa-media-preview[hidden],
+.dpwa-media-warning[hidden],
+.dpwa-media-remove[hidden] {
+	display: none;
+}
+
+.dpwa-shortcuts {
+	border-collapse: collapse;
+	margin-top: 8px;
+}
+
+.dpwa-shortcuts th {
+	text-align: left;
+	font-weight: 600;
+	padding: 4px 12px 4px 0;
+}
+
+.dpwa-shortcuts td {
+	padding: 4px 12px 4px 0;
+}
+
+.dpwa-limits {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 20px;
+}
+
+.dpwa-limits label {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+
+input[type="color"]#dpwa-theme_color,
+input[type="color"]#dpwa-background_color {
+	width: 64px;
+	height: 32px;
+	padding: 2px;
+	vertical-align: middle;
+}
