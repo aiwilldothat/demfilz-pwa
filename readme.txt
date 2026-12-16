@@ -2,9 +2,9 @@
 Contributors: demfilz
 Tags: pwa, progressive web app, service worker, offline, add to home screen
 Requires at least: 5.6
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.2
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -105,6 +105,9 @@ This plugin does not connect to any external service and sends no data anywhere.
 
 == Changelog ==
 
+= 1.0.2 =
+* Fixed: in browsers where the service worker was active, wp-admin pages and links the worker leaves alone (nonce links, add to cart links) were requested from the server twice. One-time admin notices could disappear and a link that acts when opened could run twice. Navigation preload is now switched off, also in browsers that already had it on.
+
 = 1.0.1 =
 * The offline page's stylesheet and script are registered and printed through the WordPress style and script APIs, and its Retry button no longer uses inline JavaScript.
 * The service worker's last-resort offline response is plain HTML without inline styles.
@@ -113,6 +116,9 @@ This plugin does not connect to any external service and sends no data anywhere.
 * Initial release: manifest, service worker with offline page, icon generation, install banner with iOS instructions, install button shortcode, offline indicator, update notice, diagnostics panel, Site Health test, WooCommerce and page-builder aware caching rules.
 
 == Upgrade Notice ==
+
+= 1.0.2 =
+Fixes wp-admin pages, nonce links and add to cart links being requested twice. Recommended for every site.
 
 = 1.0.1 =
 Maintenance release; no settings change.

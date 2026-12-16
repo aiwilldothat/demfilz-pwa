@@ -4,8 +4,9 @@
  * Included by DPWA_Service_Worker::serve() with $config in scope.
  *
  * Strategy summary:
- *  - navigations: network first (with navigation preload), cached copy after a timeout,
- *    offline page when nothing is cached;
+ *  - navigations: network first, cached copy after a timeout, offline page when nothing is cached;
+ *  - navigation preload is switched off: the browser would send a preload request for every page in
+ *    scope, so pages the worker leaves to the browser (admin, nonce links) would be requested twice;
  *  - same-origin images and fonts: cache first, capped;
  *  - same-origin CSS/JS: stale while revalidate, capped;
  *  - Google Fonts and configured extra origins: cached as opaque assets, capped;
@@ -187,6 +188,7 @@ function handleNavigation( event ) {
 	var url = new URL( request.url );
 	var store = DPWA.cachePages && ! isNoStore( url );
 
+	/* Preload is switched off on activation. A browser that still had it on may already have sent the request: use that answer. */
 	var network = Promise.resolve( event.preloadResponse ).then( function ( preloaded ) {
 		return preloaded || fetch( request );
 	} ).then( function ( response ) {
@@ -289,8 +291,9 @@ self.addEventListener( 'activate', function ( event ) {
 				return caches.delete( key );
 			} ) );
 		} ).then( function () {
+			/* The setting outlives the worker that made it, and versions before 1.0.2 switched it on: switch it off. */
 			if ( self.registration.navigationPreload ) {
-				return self.registration.navigationPreload.enable().catch( function () {} );
+				return self.registration.navigationPreload.disable().catch( function () {} );
 			}
 		} ).then( function () {
 			return self.clients.claim();

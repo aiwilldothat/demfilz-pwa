@@ -3,7 +3,7 @@
  * Plugin Name:       Demfilz PWA
  * Plugin URI:        https://demfilz.com/pwa
  * Description:       Makes your site an installable Progressive Web App: web app manifest, service worker with an offline fallback page, app icons, install banner and caching that never stores logged-in, cart or checkout pages.
- * Version:           1.0.1
+ * Version:           1.0.2
  * Requires at least: 5.6
  * Requires PHP:      7.2
  * Author:            Demfilz
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'DPWA_VERSION', '1.0.1' );
+define( 'DPWA_VERSION', '1.0.2' );
 define( 'DPWA_FILE', __FILE__ );
 define( 'DPWA_PATH', plugin_dir_path( __FILE__ ) );
 define( 'DPWA_URL', plugin_dir_url( __FILE__ ) );
